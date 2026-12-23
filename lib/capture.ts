@@ -1,1 +1,67 @@
-Ly8gU3RpbGwgY2FwdHVyZSBmb3IgRm9nQ2xlYXIuCi8vCi8vIFBob25lcyB0aGF0IGxldCB0aGUgcGFnZSBiaWFzIGV4cG9zdXJlIChDaHJvbWUgb24gbW9zdCBBbmRyb2lkKSBnZXQgdGhyZWUKLy8gc2hvdHMgYXQgZGlmZmVyZW50IGV4cG9zdXJlcywgZnVzZWQgb24gdGhlIEdQVS4gRXZlcnl0aGluZyBlbHNlIChpUGhvbmUsCi8vIGRlc2t0b3ApIGdldHMgYSBzdGFjazogc2V2ZXJhbCBjb25zZWN1dGl2ZSBmcmFtZXMgYXZlcmFnZWQgaW50byBvbmUsIHdoaWNoCi8vIGN1dHMgc2Vuc29yIG5vaXNlIHJvdWdobHkgYnkgdGhlIHNxdWFyZSByb290IG9mIHRoZSBmcmFtZSBjb3VudC4KCnR5cGUgUmFuZ2UgPSB7IG1pbjogbnVtYmVyOyBtYXg6IG51bWJlcjsgc3RlcDogbnVtYmVyIH07CnR5cGUgR3JhYmJlciA9IG5ldyAodDogTWVkaWFTdHJlYW1UcmFjaykgPT4geyB0YWtlUGhvdG8oKTogUHJvbWlzZTxCbG9iPiB9Owp0eXBlIEZyYW1lVmlkZW8gPSBIVE1MVmlkZW9FbGVtZW50ICYgeyByZXF1ZXN0VmlkZW9GcmFtZUNhbGxiYWNrPzogKGNiOiAoKSA9PiB2b2lkKSA9PiBudW1iZXIgfTsKCmV4cG9ydCBpbnRlcmZhY2UgQ2FwdHVyZSB7IHNob3RzOiBJbWFnZUJpdG1hcFtdOyBraW5kOiAnYnJhY2tldCcgfCAnc3RhY2snIH0KCmNvbnN0IFNUQUNLID0gODsKCmNvbnN0IHdhaXQgPSAobXM6IG51bWJlcikgPT4gbmV3IFByb21pc2U8dm9pZD4oKHIpID0+IHNldFRpbWVvdXQociwgbXMpKTsKY29uc3QgbmV4dEZyYW1lID0gKHY6IEZyYW1lVmlkZW8pID0+CiAgdi5yZXF1ZXN0VmlkZW9GcmFtZUNhbGxiYWNrID8gbmV3IFByb21pc2U8dm9pZD4oKHIpID0+IHYucmVxdWVzdFZpZGVvRnJhbWVDYWxsYmFjayEoKCkgPT4gcigpKSkgOiB3YWl0KDMzKTsKCmFzeW5jIGZ1bmN0aW9uIHNldEJpYXModHJhY2s6IE1lZGlhU3RyZWFtVHJhY2ssIGV2OiBudW1iZXIpIHsKICBhd2FpdCB0cmFjay5hcHBseUNvbnN0cmFpbnRzKHsgYWR2YW5jZWQ6IFt7IGV4cG9zdXJlQ29tcGVuc2F0aW9uOiBldiB9XSB9IGFzIHVua25vd24gYXMgTWVkaWFUcmFja0NvbnN0cmFpbnRzKTsKfQoKYXN5bmMgZnVuY3Rpb24gYnJhY2tldCh0cmFjazogTWVkaWFTdHJlYW1UcmFjaywgcmFuZ2U6IFJhbmdlKTogUHJvbWlzZTxJbWFnZUJpdG1hcFtdPiB7CiAgY29uc3QgR3JhYiA9ICh3aW5kb3cgYXMgdW5rbm93biBhcyB7IEltYWdlQ2FwdHVyZT86IEdyYWJiZXIgfSkuSW1hZ2VDYXB0dXJlOwogIGlmICghR3JhYikgcmV0dXJuIFtdOwogIGNvbnN0IGdyYWIgPSBuZXcgR3JhYih0cmFjayk7CiAgY29uc3Qgc3RhcnQgPSAodHJhY2suZ2V0U2V0dGluZ3MoKSBhcyB7IGV4cG9zdXJlQ29tcGVuc2F0aW9uPzogbnVtYmVyIH0pLmV4cG9zdXJlQ29tcGVuc2F0aW9uID8/IDA7CiAgY29uc3QgY2xhbXAgPSAoeDogbnVtYmVyKSA9PiBNYXRoLm1pbihyYW5nZS5tYXgsIE1hdGgubWF4KHJhbmdlLm1pbiwgeCkpOwogIGNvbnN0IG91dDogSW1hZ2VCaXRtYXBbXSA9IFtdOwogIHRyeSB7CiAgICBmb3IgKGNvbnN0IGV2IG9mIFtjbGFtcCgtMS41KSwgY2xhbXAoMCksIGNsYW1wKDIpXSkgewogICAgICB0cnkgewogICAgICAgIGF3YWl0IHNldEJpYXModHJhY2ssIGV2KTsKICAgICAgICBhd2FpdCB3YWl0KDIwMCk7CiAgICAgICAgb3V0LnB1c2goYXdhaXQgY3JlYXRlSW1hZ2VCaXRtYXAoYXdhaXQgZ3JhYi50YWtlUGhvdG8oKSkpOwogICAgICB9IGNhdGNoIHsgLyogdGhpcyBleHBvc3VyZSBmYWlsZWQsIGtlZXAgdGhlIG90aGVycyAqLyB9CiAgICB9CiAgfSBmaW5hbGx5IHsKICAgIHRyeSB7IGF3YWl0IHNldEJpYXModHJhY2ssIHN0YXJ0KTsgfSBjYXRjaCB7IC8qIGlnbm9yZSAqLyB9CiAgfQogIHJldHVybiBvdXQ7Cn0KCmFzeW5jIGZ1bmN0aW9uIHN0YWNrKHZpZGVvOiBGcmFtZVZpZGVvLCBmcmFtZXM6IG51bWJlcik6IFByb21pc2U8SW1hZ2VCaXRtYXA+IHsKICBpZiAoIXZpZGVvLnZpZGVvV2lkdGgpIHRocm93IG5ldyBFcnJvcignVGhlIGNhbWVyYSBoYXMgbm8gcGljdHVyZSB5ZXQuIFdhaXQgYSBzZWNvbmQgYW5kIHRyeSBhZ2Fpbi4nKTsKICBjb25zdCBjYW52YXMgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdjYW52YXMnKTsKICBjYW52YXMud2lkdGggPSB2aWRlby52aWRlb1dpZHRoOwogIGNhbnZhcy5oZWlnaHQgPSB2aWRlby52aWRlb0hlaWdodDsKICBjb25zdCBjdHggPSBjYW52YXMuZ2V0Q29udGV4dCgnMmQnKSE7CiAgZm9yIChsZXQgaSA9IDA7IGkgPCBmcmFtZXM7IGkrKykgewogICAgYXdhaXQgbmV4dEZyYW1lKHZpZGVvKTsKICAgIGN0eC5nbG9iYWxBbHBoYSA9IDEgLyAoaSArIDEpOwogICAgY3R4LmRyYXdJbWFnZSh2aWRlbywgMCwgMCk7CiAgfQogIHJldHVybiBjcmVhdGVJbWFnZUJpdG1hcChjYW52YXMpOwp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gY2FwdHVyZSh0cmFjazogTWVkaWFTdHJlYW1UcmFjaywgdmlkZW86IEhUTUxWaWRlb0VsZW1lbnQpOiBQcm9taXNlPENhcHR1cmU+IHsKICBjb25zdCByYW5nZSA9ICh0cmFjay5nZXRDYXBhYmlsaXRpZXM/LigpIGFzIHsgZXhwb3N1cmVDb21wZW5zYXRpb24/OiBSYW5nZSB9IHwgdW5kZWZpbmVkKT8uZXhwb3N1cmVDb21wZW5zYXRpb247CiAgaWYgKHJhbmdlICYmIHJhbmdlLm1heCA+IHJhbmdlLm1pbikgewogICAgY29uc3Qgc2hvdHMgPSBhd2FpdCBicmFja2V0KHRyYWNrLCByYW5nZSk7CiAgICBpZiAoc2hvdHMubGVuZ3RoID49IDIpIHJldHVybiB7IHNob3RzLCBraW5kOiAnYnJhY2tldCcgfTsKICAgIHNob3RzLmZvckVhY2goKHMpID0+IHMuY2xvc2UoKSk7CiAgfQogIHJldHVybiB7IHNob3RzOiBbYXdhaXQgc3RhY2sodmlkZW8sIFNUQUNLKV0sIGtpbmQ6ICdzdGFjaycgfTsKfQo=
+// Still capture for FogClear.
+//
+// Phones that let the page bias exposure (Chrome on most Android) get three
+// shots at different exposures, fused on the GPU. Everything else (iPhone,
+// desktop) gets a stack: several consecutive frames averaged into one, which
+// cuts sensor noise roughly by the square root of the frame count.
+
+type Range = { min: number; max: number; step: number };
+type Grabber = new (t: MediaStreamTrack) => { takePhoto(): Promise<Blob> };
+type FrameVideo = HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number };
+
+export interface Capture { shots: ImageBitmap[]; kind: 'bracket' | 'stack' }
+
+const STACK = 8;
+
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const nextFrame = (v: FrameVideo) =>
+  v.requestVideoFrameCallback ? new Promise<void>((r) => v.requestVideoFrameCallback!(() => r())) : wait(33);
+
+async function setBias(track: MediaStreamTrack, ev: number) {
+  await track.applyConstraints({ advanced: [{ exposureCompensation: ev }] } as unknown as MediaTrackConstraints);
+}
+
+async function bracket(track: MediaStreamTrack, range: Range): Promise<ImageBitmap[]> {
+  const Grab = (window as unknown as { ImageCapture?: Grabber }).ImageCapture;
+  if (!Grab) return [];
+  const grab = new Grab(track);
+  const start = (track.getSettings() as { exposureCompensation?: number }).exposureCompensation ?? 0;
+  const clamp = (x: number) => Math.min(range.max, Math.max(range.min, x));
+  const out: ImageBitmap[] = [];
+  try {
+    for (const ev of [clamp(-1.5), clamp(0), clamp(2)]) {
+      try {
+        await setBias(track, ev);
+        await wait(200);
+        out.push(await createImageBitmap(await grab.takePhoto()));
+      } catch { /* this exposure failed, keep the others */ }
+    }
+  } finally {
+    try { await setBias(track, start); } catch { /* ignore */ }
+  }
+  return out;
+}
+
+async function stack(video: FrameVideo, frames: number): Promise<ImageBitmap> {
+  if (!video.videoWidth) throw new Error('The camera has no picture yet. Wait a second and try again.');
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  const ctx = canvas.getContext('2d')!;
+  for (let i = 0; i < frames; i++) {
+    await nextFrame(video);
+    ctx.globalAlpha = 1 / (i + 1);
+    ctx.drawImage(video, 0, 0);
+  }
+  return createImageBitmap(canvas);
+}
+
+export async function capture(track: MediaStreamTrack, video: HTMLVideoElement): Promise<Capture> {
+  const range = (track.getCapabilities?.() as { exposureCompensation?: Range } | undefined)?.exposureCompensation;
+  if (range && range.max > range.min) {
+    const shots = await bracket(track, range);
+    if (shots.length >= 2) return { shots, kind: 'bracket' };
+    shots.forEach((s) => s.close());
+  }
+  return { shots: [await stack(video, STACK)], kind: 'stack' };
+}

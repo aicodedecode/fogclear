@@ -1,1 +1,29 @@
-ewogICJuYW1lIjogIkZvZ0NsZWFyIiwKICAic2hvcnRfbmFtZSI6ICJGb2dDbGVhciIsCiAgImRlc2NyaXB0aW9uIjogIlNlZSB0aGUgcm9hZCB0aHJvdWdoIGZvZyB3aXRoIHlvdXIgcGhvbmUgY2FtZXJhLiIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgInNjb3BlIjogIi4vIiwKICAiZGlzcGxheSI6ICJmdWxsc2NyZWVuIiwKICAib3JpZW50YXRpb24iOiAiYW55IiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMTUxZDIyIiwKICAidGhlbWVfY29sb3IiOiAiIzE1MWQyMiIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImljb24uc3ZnIiwKICAgICAgInNpemVzIjogImFueSIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9LAogICAgewogICAgICAic3JjIjogImljb24tMTkyLnBuZyIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICJpY29uLTUxMi5wbmciLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSIKICAgIH0KICBdCn0=
+{
+  "name": "FogClear",
+  "short_name": "FogClear",
+  "description": "See the road through fog with your phone camera.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#151d22",
+  "theme_color": "#151d22",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

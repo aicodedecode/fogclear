@@ -1,1 +1,5 @@
-aW1wb3J0IEZvZ0NsZWFyIGZyb20gJ0AvY29tcG9uZW50cy9Gb2dDbGVhcic7CgpleHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBQYWdlKCkgewogIHJldHVybiA8Rm9nQ2xlYXIgLz47Cn0K
+import FogClear from '@/components/FogClear';
+
+export default function Page() {
+  return <FogClear />;
+}

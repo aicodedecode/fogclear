@@ -1,1 +1,83 @@
-J3VzZSBjbGllbnQnOwoKaW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VSZWYsIHVzZVN0YXRlIH0gZnJvbSAncmVhY3QnOwoKY29uc3QgYmFzZSA9IHByb2Nlc3MuZW52Lk5FWFRfUFVCTElDX0JBU0VfUEFUSCB8fCAnJzsKCmludGVyZmFjZSBQcm9wcyB7CiAgb25DYW1lcmE6ICgpID0+IFByb21pc2U8Ym9vbGVhbj4gfCB2b2lkOwogIG9uUGhvdG86ICgpID0+IHZvaWQ7Cn0KCi8vIE9wZW5pbmcgc2NyZWVuOiB0aGUgcHJvZHVjdCBwcm92ZXMgaXRzZWxmLiBBIHJlYWwgRm9nQ2xlYXIgcmVzdWx0IG9uIGEKLy8gZm9nZ3kgcm9hZCwgd2l0aCBhIGRpdmlkZXIgeW91IGNhbiBkcmFnLiBJdCBnbGlkZXMgb25jZSBvbiBsb2FkLCB0aGVuCi8vIHN0YXlzIHdoZXJldmVyIHRoZSBwZXJzb24gbGVhdmVzIGl0LgpleHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBXZWxjb21lKHsgb25DYW1lcmEsIG9uUGhvdG8gfTogUHJvcHMpIHsKICBjb25zdCBbcG9zLCBzZXRQb3NdID0gdXNlU3RhdGUoMC41KTsKICBjb25zdCBbc3RhcnRpbmcsIHNldFN0YXJ0aW5nXSA9IHVzZVN0YXRlKGZhbHNlKTsKICBjb25zdCBmcmFtZSA9IHVzZVJlZjxIVE1MRGl2RWxlbWVudD4obnVsbCk7CiAgY29uc3QgdG91Y2hlZCA9IHVzZVJlZihmYWxzZSk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAod2luZG93Lm1hdGNoTWVkaWEoJyhwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiByZWR1Y2UpJykubWF0Y2hlcykgcmV0dXJuOwogICAgbGV0IHJhZiA9IDA7CiAgICBjb25zdCB0MCA9IHBlcmZvcm1hbmNlLm5vdygpOwogICAgY29uc3QgcnVuID0gKHQ6IG51bWJlcikgPT4gewogICAgICBpZiAodG91Y2hlZC5jdXJyZW50KSByZXR1cm47CiAgICAgIGNvbnN0IGsgPSBNYXRoLm1pbigxLCAodCAtIHQwKSAvIDI2MDApOwogICAgICBjb25zdCBlYXNlID0gayA8IDAuNSA/IDQgKiBrICogayAqIGsgOiAxIC0gTWF0aC5wb3coLTIgKiBrICsgMiwgMykgLyAyOwogICAgICBzZXRQb3MoMC44OCAtIGVhc2UgKiAwLjU4KTsKICAgICAgaWYgKGsgPCAxKSByYWYgPSByZXF1ZXN0QW5pbWF0aW9uRnJhbWUocnVuKTsKICAgIH07CiAgICByYWYgPSByZXF1ZXN0QW5pbWF0aW9uRnJhbWUocnVuKTsKICAgIHJldHVybiAoKSA9PiBjYW5jZWxBbmltYXRpb25GcmFtZShyYWYpOwogIH0sIFtdKTsKCiAgY29uc3QgbW92ZVRvID0gKGNsaWVudFg6IG51bWJlcikgPT4gewogICAgY29uc3QgciA9IGZyYW1lLmN1cnJlbnQ/LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpOwogICAgaWYgKCFyKSByZXR1cm47CiAgICB0b3VjaGVkLmN1cnJlbnQgPSB0cnVlOwogICAgc2V0UG9zKE1hdGgubWluKDAuOTgsIE1hdGgubWF4KDAuMDIsIChjbGllbnRYIC0gci5sZWZ0KSAvIHIud2lkdGgpKSk7CiAgfTsKCiAgY29uc3Qgc3RhcnQgPSBhc3luYyAoKSA9PiB7CiAgICBzZXRTdGFydGluZyh0cnVlKTsKICAgIGF3YWl0IG9uQ2FtZXJhKCk7CiAgICBzZXRTdGFydGluZyhmYWxzZSk7CiAgfTsKCiAgcmV0dXJuICgKICAgIDxtYWluIGNsYXNzTmFtZT0id2VsY29tZSI+CiAgICAgIDxkaXYKICAgICAgICByZWY9e2ZyYW1lfQogICAgICAgIGNsYXNzTmFtZT0ic2FtcGxlIgogICAgICAgIHN0eWxlPXt7ICctLXBvcyc6IHBvcyB9IGFzIFJlYWN0LkNTU1Byb3BlcnRpZXN9CiAgICAgICAgb25Qb2ludGVyRG93bj17KGUpID0+IHsgZS5jdXJyZW50VGFyZ2V0LnNldFBvaW50ZXJDYXB0dXJlKGUucG9pbnRlcklkKTsgbW92ZVRvKGUuY2xpZW50WCk7IH19CiAgICAgICAgb25Qb2ludGVyTW92ZT17KGUpID0+IHsgaWYgKGUuYnV0dG9ucyB8fCBlLnBvaW50ZXJUeXBlID09PSAndG91Y2gnKSBtb3ZlVG8oZS5jbGllbnRYKTsgfX0KICAgICAgPgogICAgICAgIDxpbWcgc3JjPXtgJHtiYXNlfS9zYW1wbGUtY2xlYXIuanBnYH0gYWx0PSJUaGUgc2FtZSByb2FkIGFmdGVyIEZvZ0NsZWFyOiBsYW5lIGxpbmVzLCBjYXJzIGFuZCBzaWducyB2aXNpYmxlIiB3aWR0aD17MTYwMH0gaGVpZ2h0PXs5MDB9IGZldGNoUHJpb3JpdHk9ImhpZ2giIC8+CiAgICAgICAgPGltZyBjbGFzc05hbWU9ImJlZm9yZSIgc3JjPXtgJHtiYXNlfS9zYW1wbGUtZm9nLmpwZ2B9IGFsdD0iQSBmb2dneSBoaWdod2F5IHNlZW4gYnkgYSBub3JtYWwgcGhvbmUgY2FtZXJhIiB3aWR0aD17MTYwMH0gaGVpZ2h0PXs5MDB9IGZldGNoUHJpb3JpdHk9ImhpZ2giIC8+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImRpdmlkZXIiIGFyaWEtaGlkZGVuPSJ0cnVlIj48c3BhbiAvPjwvZGl2PgogICAgICAgIDxpbnB1dAogICAgICAgICAgY2xhc3NOYW1lPSJzci1vbmx5IgogICAgICAgICAgdHlwZT0icmFuZ2UiIG1pbj17Mn0gbWF4PXs5OH0gdmFsdWU9e01hdGgucm91bmQocG9zICogMTAwKX0KICAgICAgICAgIGFyaWEtbGFiZWw9Ik1vdmUgdGhlIGJlZm9yZSBhbmQgYWZ0ZXIgZGl2aWRlciIKICAgICAgICAgIG9uQ2hhbmdlPXsoZSkgPT4geyB0b3VjaGVkLmN1cnJlbnQgPSB0cnVlOyBzZXRQb3MoTnVtYmVyKGUudGFyZ2V0LnZhbHVlKSAvIDEwMCk7IH19CiAgICAgICAgLz4KICAgICAgICA8cCBjbGFzc05hbWU9InRhZyB0YWctYmVmb3JlIiBhcmlhLWhpZGRlbj0idHJ1ZSI+UGhvbmUgY2FtZXJhPC9wPgogICAgICAgIDxwIGNsYXNzTmFtZT0idGFnIHRhZy1hZnRlciIgYXJpYS1oaWRkZW49InRydWUiPkZvZ0NsZWFyPC9wPgogICAgICA8L2Rpdj4KCiAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0iaW50cm8iPgogICAgICAgIDxoMSB0cmFuc2xhdGU9Im5vIj5Gb2dDbGVhcjwvaDE+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJsZWRlIj5Qb2ludCB5b3VyIHBob25lIGF0IGEgZm9nZ3kgcm9hZCBhbmQgc2VlIGxhbmUgbGluZXMsIGNhcnMgYW5kIHNpZ25zIGNvbWUgYmFjay4gV29ya3MgcmlnaHQgaW4gdGhlIGJyb3dzZXIsIG5vdGhpbmcgaXMgdXBsb2FkZWQuPC9wPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjdGEiPgogICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9InByaW1hcnkiIG9uQ2xpY2s9e3N0YXJ0fSBkaXNhYmxlZD17c3RhcnRpbmd9PntzdGFydGluZyA/ICdPcGVuaW5nIGNhbWVyYeKApicgOiAnT3BlbiBjYW1lcmEnfTwvYnV0dG9uPgogICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9InNlY29uZGFyeSIgb25DbGljaz17b25QaG90b30+VHJ5IHlvdXIgb3duIHBob3RvPC9idXR0b24+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJjYXJlIj5Nb3VudCB0aGUgcGhvbmUgb3IgaGFuZCBpdCB0byBhIHBhc3Nlbmdlci4gTmV2ZXIgbG9vayBhdCB0aGUgc2NyZWVuIHdoaWxlIGRyaXZpbmcuPC9wPgogICAgICAgIDxwIGNsYXNzTmFtZT0ibWFrZXIiPk1hZGUgYnkgQWJoaXQgVG9tYXIsIDxhIGhyZWY9Imh0dHBzOi8vaW5zdGFncmFtLmNvbS9pbXRvbWFyMDkiIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIG5vcmVmZXJyZXIiPkBpbXRvbWFyMDk8L2E+IG9uIEluc3RhZ3JhbTwvcD4KICAgICAgPC9zZWN0aW9uPgogICAgPC9tYWluPgogICk7Cn0K
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+interface Props {
+  onCamera: () => Promise<boolean> | void;
+  onPhoto: () => void;
+}
+
+// Opening screen: the product proves itself. A real FogClear result on a
+// foggy road, with a divider you can drag. It glides once on load, then
+// stays wherever the person leaves it.
+export default function Welcome({ onCamera, onPhoto }: Props) {
+  const [pos, setPos] = useState(0.5);
+  const [starting, setStarting] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const run = (t: number) => {
+      if (touched.current) return;
+      const k = Math.min(1, (t - t0) / 2600);
+      const ease = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      setPos(0.88 - ease * 0.58);
+      if (k < 1) raf = requestAnimationFrame(run);
+    };
+    raf = requestAnimationFrame(run);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const moveTo = (clientX: number) => {
+    const r = frame.current?.getBoundingClientRect();
+    if (!r) return;
+    touched.current = true;
+    setPos(Math.min(0.98, Math.max(0.02, (clientX - r.left) / r.width)));
+  };
+
+  const start = async () => {
+    setStarting(true);
+    await onCamera();
+    setStarting(false);
+  };
+
+  return (
+    <main className="welcome">
+      <div
+        ref={frame}
+        className="sample"
+        style={{ '--pos': pos } as React.CSSProperties}
+        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); moveTo(e.clientX); }}
+        onPointerMove={(e) => { if (e.buttons || e.pointerType === 'touch') moveTo(e.clientX); }}
+      >
+        <img src={`${base}/sample-clear.jpg`} alt="The same road after FogClear: lane lines, cars and signs visible" width={1600} height={900} fetchPriority="high" />
+        <img className="before" src={`${base}/sample-fog.jpg`} alt="A foggy highway seen by a normal phone camera" width={1600} height={900} fetchPriority="high" />
+        <div className="divider" aria-hidden="true"><span /></div>
+        <input
+          className="sr-only"
+          type="range" min={2} max={98} value={Math.round(pos * 100)}
+          aria-label="Move the before and after divider"
+          onChange={(e) => { touched.current = true; setPos(Number(e.target.value) / 100); }}
+        />
+        <p className="tag tag-before" aria-hidden="true">Phone camera</p>
+        <p className="tag tag-after" aria-hidden="true">FogClear</p>
+      </div>
+
+      <section className="intro">
+        <h1 translate="no">FogClear</h1>
+        <p className="lede">Point your phone at a foggy road and see lane lines, cars and signs come back. Works right in the browser, nothing is uploaded.</p>
+        <div className="cta">
+          <button className="primary" onClick={start} disabled={starting}>{starting ? 'Opening camera…' : 'Open camera'}</button>
+          <button className="secondary" onClick={onPhoto}>Try your own photo</button>
+        </div>
+        <p className="care">Mount the phone or hand it to a passenger. Never look at the screen while driving.</p>
+        <p className="maker">Made by Abhit Tomar, <a href="https://instagram.com/imtomar09" target="_blank" rel="noopener noreferrer">@imtomar09</a> on Instagram</p>
+      </section>
+    </main>
+  );
+}

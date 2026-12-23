@@ -1,1 +1,5 @@
-bm9kZV9tb2R1bGVzLwoubmV4dC8Kb3V0LwoqLnppcAoqLnRzYnVpbGRpbmZvCg==
+node_modules/
+.next/
+out/
+*.zip
+*.tsbuildinfo

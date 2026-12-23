@@ -1,1 +1,33 @@
-aW1wb3J0IHR5cGUgeyBNZXRhZGF0YSwgVmlld3BvcnQgfSBmcm9tICduZXh0JzsKaW1wb3J0ICdAZm9udHNvdXJjZS12YXJpYWJsZS9vdmVycGFzcyc7CmltcG9ydCAnLi9nbG9iYWxzLmNzcyc7Cgpjb25zdCBiYXNlID0gcHJvY2Vzcy5lbnYuTkVYVF9QVUJMSUNfQkFTRV9QQVRIIHx8ICcnOwoKZXhwb3J0IGNvbnN0IG1ldGFkYXRhOiBNZXRhZGF0YSA9IHsKICB0aXRsZTogJ0ZvZ0NsZWFyOiBzZWUgdGhlIHJvYWQgdGhyb3VnaCBmb2cnLAogIGRlc2NyaXB0aW9uOiAnUG9pbnQgeW91ciBwaG9uZSBhdCBhIGZvZ2d5IHJvYWQgYW5kIHNlZSBsYW5lIGxpbmVzLCBjYXJzIGFuZCBzaWducyBjb21lIGJhY2suIFJ1bnMgaW4gdGhlIGJyb3dzZXIsIG5vdGhpbmcgdXBsb2FkZWQuIE1hZGUgYnkgQWJoaXQgVG9tYXIuJywKICBhdXRob3JzOiBbeyBuYW1lOiAnQWJoaXQgVG9tYXInLCB1cmw6ICdodHRwczovL2luc3RhZ3JhbS5jb20vaW10b21hcjA5JyB9XSwKICBjcmVhdG9yOiAnQWJoaXQgVG9tYXInLAogIGFwcGxpY2F0aW9uTmFtZTogJ0ZvZ0NsZWFyJywKICBtYW5pZmVzdDogYCR7YmFzZX0vbWFuaWZlc3Qud2VibWFuaWZlc3RgLAogIGljb25zOiB7IGljb246IGAke2Jhc2V9L2ljb24uc3ZnYCwgYXBwbGU6IGAke2Jhc2V9L2ljb24tMTgwLnBuZ2AgfSwKICBhcHBsZVdlYkFwcDogeyBjYXBhYmxlOiB0cnVlLCB0aXRsZTogJ0ZvZ0NsZWFyJywgc3RhdHVzQmFyU3R5bGU6ICdibGFjay10cmFuc2x1Y2VudCcgfSwKICBvcGVuR3JhcGg6IHsgdGl0bGU6ICdGb2dDbGVhcicsIGRlc2NyaXB0aW9uOiAnU2VlIHRoZSByb2FkIHRocm91Z2ggZm9nIHdpdGggeW91ciBwaG9uZSBjYW1lcmEuJywgaW1hZ2VzOiBbYCR7YmFzZX0vc2FtcGxlLWNsZWFyLmpwZ2BdIH0KfTsKCmV4cG9ydCBjb25zdCB2aWV3cG9ydDogVmlld3BvcnQgPSB7CiAgd2lkdGg6ICdkZXZpY2Utd2lkdGgnLAogIGluaXRpYWxTY2FsZTogMSwKICB2aWV3cG9ydEZpdDogJ2NvdmVyJywKICB0aGVtZUNvbG9yOiAnIzE1MWQyMicsCiAgY29sb3JTY2hlbWU6ICdkYXJrJwp9OwoKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gUm9vdExheW91dCh7IGNoaWxkcmVuIH06IHsgY2hpbGRyZW46IFJlYWN0LlJlYWN0Tm9kZSB9KSB7CiAgcmV0dXJuICgKICAgIDxodG1sIGxhbmc9ImVuIj4KICAgICAgPGJvZHk+e2NoaWxkcmVufTwvYm9keT4KICAgIDwvaHRtbD4KICApOwp9Cg==
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/overpass';
+import './globals.css';
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+export const metadata: Metadata = {
+  title: 'FogClear: see the road through fog',
+  description: 'Point your phone at a foggy road and see lane lines, cars and signs come back. Runs in the browser, nothing uploaded. Made by Abhit Tomar.',
+  authors: [{ name: 'Abhit Tomar', url: 'https://instagram.com/imtomar09' }],
+  creator: 'Abhit Tomar',
+  applicationName: 'FogClear',
+  manifest: `${base}/manifest.webmanifest`,
+  icons: { icon: `${base}/icon.svg`, apple: `${base}/icon-180.png` },
+  appleWebApp: { capable: true, title: 'FogClear', statusBarStyle: 'black-translucent' },
+  openGraph: { title: 'FogClear', description: 'See the road through fog with your phone camera.', images: [`${base}/sample-clear.jpg`] }
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#151d22',
+  colorScheme: 'dark'
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
