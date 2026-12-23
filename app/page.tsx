@@ -1,5 +1,1 @@
-import CameraApp from '@/components/CameraApp';
-
-export default function Home() {
-  return <CameraApp />;
-}
+aW1wb3J0IEZvZ0NsZWFyIGZyb20gJ0AvY29tcG9uZW50cy9Gb2dDbGVhcic7CgpleHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBQYWdlKCkgewogIHJldHVybiA8Rm9nQ2xlYXIgLz47Cn0K
