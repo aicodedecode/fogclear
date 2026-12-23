@@ -35,6 +35,7 @@ export default function CameraApp() {
   const [err, setErr] = useState('');
   const [hdrBusy, setHdrBusy] = useState(false);
   const [showStill, setShowStill] = useState(false);
+  const [isPhoto, setIsPhoto] = useState(false);
   const [wakeLock, setWakeLock] = useState<WakeLockSentinel | null>(null);
 
   // restore saved settings
@@ -74,7 +75,11 @@ export default function CameraApp() {
     setUiVisible(on);
   }, []);
 
-  // render loop
+  // render loop. With a live camera it renders once per *new* camera frame
+  // (requestVideoFrameCallback), so a 120 Hz screen does not process every
+  // 30 fps camera frame four times. Falls back to rAF elsewhere. Resolution
+  // adapts: drop to 960 px if we cannot hold ~24 fps, climb back when there
+  // is headroom.
   useEffect(() => {
     if (!started || !canvasRef.current) return;
     let engine: FogEngine;
@@ -87,11 +92,13 @@ export default function CameraApp() {
     engineRef.current = engine;
     let frames = 0;
     let t0 = performance.now();
-    const loop = () => {
-      rafRef.current = requestAnimationFrame(loop);
+    let alive = true;
+    let slow = 0, fast = 0;
+    type RVFC = HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number; cancelVideoFrameCallback?: (h: number) => void };
+    let vfcHandle = 0;
+    const draw = () => {
       const src = photoRef.current || videoRef.current;
-      if (!src) return;
-      if (stillRef.current) return;
+      if (!src || stillRef.current) return;
       if (src instanceof HTMLVideoElement && src.readyState < 2) return;
       try {
         engine.renderFrame(src, paramsRef.current, { compare: compareRef.current, split: splitRef.current });
@@ -99,17 +106,82 @@ export default function CameraApp() {
       } catch { /* keep the loop alive on a bad frame */ }
       const now = performance.now();
       if (now - t0 >= 1000) {
-        setFps(Math.round(frames * 1000 / (now - t0)) + ' fps');
+        const f = Math.round(frames * 1000 / (now - t0));
+        setFps(f + ' fps · ' + engine.maxLive + 'p');
+        if (!photoRef.current) {
+          if (f < 22) { slow++; fast = 0; } else if (f >= 28) { fast++; slow = 0; } else { slow = fast = 0; }
+          if (slow >= 2 && engine.maxLive > 960) { engine.maxLive = 960; slow = 0; }
+          if (fast >= 5 && engine.maxLive < 1280) { engine.maxLive = 1280; fast = 0; }
+        }
         frames = 0; t0 = now;
       }
     };
-    loop();
+    // rVFC drives rendering when available; rAF is a watchdog that re-arms it
+    // after the camera source changes and covers photos and older browsers.
+    let vfcArmed = false;
+    let lastVfc = 0;
+    const vfcLoop = () => {
+      vfcArmed = false;
+      if (!alive) return;
+      lastVfc = performance.now();
+      draw();
+      arm();
+    };
+    const arm = () => {
+      const v = videoRef.current as RVFC | null;
+      if (!v?.requestVideoFrameCallback || vfcArmed) return;
+      vfcHandle = v.requestVideoFrameCallback(vfcLoop);
+      vfcArmed = true;
+    };
+    const rafLoop = () => {
+      if (!alive) return;
+      rafRef.current = requestAnimationFrame(rafLoop);
+      const v = videoRef.current as RVFC | null;
+      if (photoRef.current || !v?.requestVideoFrameCallback) { draw(); return; }
+      arm();
+      if (performance.now() - lastVfc > 300) draw(); // vfc stalled: keep going
+    };
+    rafLoop();
     return () => {
+      alive = false;
       cancelAnimationFrame(rafRef.current);
+      const v = videoRef.current as RVFC | null;
+      if (vfcHandle && v?.cancelVideoFrameCallback) v.cancelVideoFrameCallback(vfcHandle);
       engine.dispose();
       engineRef.current = null;
     };
   }, [started]);
+
+  // record the enhanced view to a video file (canvas.captureStream + MediaRecorder)
+  const recRef = useRef<MediaRecorder | null>(null);
+  const [recording, setRecording] = useState(false);
+  const toggleRecord = useCallback(() => {
+    if (recRef.current) { recRef.current.stop(); return; }
+    const cv = canvasRef.current as (HTMLCanvasElement & { captureStream?: (fps?: number) => MediaStream }) | null;
+    if (!cv?.captureStream || typeof MediaRecorder === 'undefined') {
+      setErr('Recording is not supported in this browser.');
+      return;
+    }
+    const types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+    const mime = types.find((t) => MediaRecorder.isTypeSupported(t)) || '';
+    const rec = new MediaRecorder(cv.captureStream(30), mime ? { mimeType: mime, videoBitsPerSecond: 8_000_000 } : undefined);
+    const chunks: Blob[] = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const type = rec.mimeType || 'video/webm';
+      const blob = new Blob(chunks, { type });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'fogsight-' + Date.now() + (type.includes('mp4') ? '.mp4' : '.webm');
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      recRef.current = null;
+      setRecording(false);
+    };
+    rec.start(1000);
+    recRef.current = rec;
+    setRecording(true);
+  }, []);
 
   // wake lock while running
   useEffect(() => {
@@ -152,6 +224,7 @@ export default function CameraApp() {
       v.srcObject = s;
       v.play().catch(() => {});
       photoRef.current = null;
+      setIsPhoto(false);
       stillRef.current = false;
       setShowStill(false);
       engineRef.current?.resetTemporal();
@@ -173,6 +246,7 @@ export default function CameraApp() {
         streamRef.current?.getTracks().forEach((t) => t.stop());
         streamRef.current = null;
         photoRef.current = bmp;
+        setIsPhoto(true);
         engineRef.current?.resetTemporal();
         stillRef.current = false;
         setShowStill(false);
@@ -282,8 +356,10 @@ export default function CameraApp() {
       const s = Math.min(r.width / cv.width, r.height / cv.height);
       const dw = cv.width * s;
       const x0 = r.left + (r.width - dw) / 2;
-      if (Math.abs(e.clientX - (x0 + splitRef.current * dw)) < 44) {
+      void x0;
+      {
         ptr.current.drag = true;
+        splitRef.current = splitFromEvent(e.clientX);
         try { cv.setPointerCapture(e.pointerId); } catch { /* ignore */ }
       }
     }
@@ -303,7 +379,7 @@ export default function CameraApp() {
   };
 
   const presetBtn = (k: PresetKey, label: string) => (
-    <button className={preset === k ? 'on' : ''} onClick={() => applyPreset(k)}>{label}</button>
+    <button className={preset === k ? 'on' : ''} aria-pressed={preset === k} onClick={() => applyPreset(k)}>{label}</button>
   );
 
   return (
@@ -312,36 +388,55 @@ export default function CameraApp() {
       <video ref={videoRef} playsInline muted autoPlay style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} />
 
       {!started && (
-        <div className="start">
-          <h1>FogSight</h1>
-          <p>Real-time fog and low-light enhancement on your phone&apos;s rear camera. Everything runs on your device. Nothing is uploaded.</p>
-          <div className="safety"><b>Safety:</b> For a passenger or a dashboard-mounted phone. The driver should not hold or watch the screen.</div>
-          <button className="big" onClick={startCamera}>Start camera</button>
-          <button className="link" onClick={pickPhoto}>or test with a photo</button>
-          <div className="err">{err}</div>
-          <small>This only enhances what the camera can already see. It does not replace fog lights, low speed or a safe following distance.</small>
-          <div className="credit">Built by Abhit Tomar.</div>
-        </div>
+        <main className="start">
+          <div className="mark"><i />FogSight</div>
+          <h1>See the road<br /><span>through the fog.</span></h1>
+          <p>Live fog and low-light enhancement for your phone&apos;s rear camera. It runs on the phone&apos;s GPU, so nothing leaves your device.</p>
+          <div className="actions">
+            <button className="big" onClick={startCamera}>Start camera</button>
+            <button className="ghost" onClick={pickPhoto}>Try a photo</button>
+          </div>
+          {err && <div className="err" role="alert">{err}</div>}
+          <div className="safety">For passengers or a mounted phone. Drivers should never hold or watch the screen. It sharpens what the camera already sees; it doesn&apos;t replace fog lights or slower speed.</div>
+          <div className="credit">
+            Built by Abhit Tomar ·{' '}
+            <a href="https://instagram.com/imtomar09" target="_blank" rel="noopener noreferrer">@imtomar09</a>
+          </div>
+        </main>
       )}
 
       {started && (
         <>
           <div className={'bar' + (uiVisible ? '' : ' hidden')}>
-            {presetBtn('light', 'Light fog')}
-            {presetBtn('dense', 'Dense fog')}
-            {presetBtn('lane', 'Lane assist')}
-            {presetBtn('night', 'Night boost')}
-            {presetBtn('off', 'Off')}
-            <span className="sep" />
-            <button className={compare ? 'on' : ''} onClick={toggleCompare}>Compare</button>
-            <button className={tuneOpen ? 'on' : ''} onClick={() => setTuneOpen(!tuneOpen)}>Tune</button>
-            <button disabled={hdrBusy || !streamRef.current} onClick={shootHDR}>{hdrBusy ? 'Capturing…' : 'HDR'}</button>
-            <button onClick={toggleFull}>Fullscreen</button>
-            <button onClick={pickPhoto}>Photo</button>
-            <span className="fps">{fps}</span>
+            <div className="group" role="group" aria-label="Preset">
+              {presetBtn('light', 'Light fog')}
+              {presetBtn('dense', 'Dense fog')}
+              {presetBtn('lane', 'Lanes')}
+              {presetBtn('night', 'Night')}
+              {presetBtn('off', 'Off')}
+            </div>
+            <span className="spacer" />
+            <div className="group" role="group" aria-label="Tools">
+              <button className={compare ? 'on' : ''} aria-pressed={compare} onClick={toggleCompare}>Compare</button>
+              <button className={tuneOpen ? 'on' : ''} aria-pressed={tuneOpen} onClick={() => setTuneOpen(!tuneOpen)}>Tune</button>
+            </div>
+            <div className="group" role="group" aria-label="Capture">
+              <button className={recording ? 'rec on' : ''} onClick={toggleRecord} disabled={showStill}>{recording ? 'Stop' : 'Record'}</button>
+              <button disabled={hdrBusy || isPhoto || recording} onClick={shootHDR}>{hdrBusy ? 'Capturing' : 'HDR photo'}</button>
+              {!isPhoto
+                ? <button onClick={pickPhoto} disabled={recording}>Open photo</button>
+                : <button onClick={startCamera}>Live camera</button>}
+              <button onClick={toggleFull} aria-label="Fullscreen">Full</button>
+            </div>
+          </div>
+
+          <div className={'status' + (uiVisible ? '' : ' hidden')} aria-live="polite">
+            <span className={'dot' + (recording ? ' rec' : '')} />
+            <span>{recording ? 'REC · ' : ''}{isPhoto ? 'photo' : fps}</span>
           </div>
 
           <div className={'tune' + (tuneOpen && uiVisible ? ' open' : '')}>
+            <div className="head"><span>Tune</span><button onClick={() => setTuneOpen(false)}>Done</button></div>
             {PARAM_DEFS.map((d) => (
               <label key={d.k}>
                 <span>{d.name}</span>
@@ -350,15 +445,18 @@ export default function CameraApp() {
                   onChange={(e) => setParam(d.k, parseFloat(e.target.value))} />
               </label>
             ))}
-            <div className="note">Settings save automatically. HDR captures a bracketed still when the browser supports it, then fuses and enhances it.</div>
+            <div className="note">Changes save on this device. In Compare, drag anywhere on the picture to move the split.</div>
+            <button className="reset" onClick={() => applyPreset('dense')}>Reset to Dense fog</button>
           </div>
 
           {showStill && (
             <div className="stillbar">
-              <button onClick={saveStill}>Save PNG</button>
-              <button onClick={() => { stillRef.current = false; setShowStill(false); engineRef.current?.resetTemporal(); }}>Back to camera</button>
+              <button className="primary" onClick={saveStill}>Save photo</button>
+              <button onClick={() => { stillRef.current = false; setShowStill(false); engineRef.current?.resetTemporal(); }}>Back to live</button>
             </div>
           )}
+
+          {err && <div className="toast" role="alert" onClick={() => setErr('')}>{err}</div>}
         </>
       )}
     </>
