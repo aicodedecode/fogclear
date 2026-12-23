@@ -1,9 +1,1 @@
-/** @type {import('next').NextConfig} */
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-const nextConfig = {
-  output: 'export',
-  basePath: basePath || undefined,
-  images: { unoptimized: true },
-  eslint: { ignoreDuringBuilds: true }
-};
-export default nextConfig;
+LyoqIEB0eXBlIHtpbXBvcnQoJ25leHQnKS5OZXh0Q29uZmlnfSAqLwpjb25zdCBiYXNlUGF0aCA9IHByb2Nlc3MuZW52Lk5FWFRfUFVCTElDX0JBU0VfUEFUSCB8fCAnJzsKCmV4cG9ydCBkZWZhdWx0IHsKICBvdXRwdXQ6ICdleHBvcnQnLAogIHRyYWlsaW5nU2xhc2g6IHRydWUsCiAgYmFzZVBhdGg6IGJhc2VQYXRoIHx8IHVuZGVmaW5lZCwKICBpbWFnZXM6IHsgdW5vcHRpbWl6ZWQ6IHRydWUgfSwKICBlc2xpbnQ6IHsgaWdub3JlRHVyaW5nQnVpbGRzOiB0cnVlIH0KfTsK
