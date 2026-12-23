@@ -1,12 +1,1 @@
-{
-  "name": "FogSight",
-  "short_name": "FogSight",
-  "description": "Real-time fog and low-light camera enhancement. Built by Abhit Tomar.",
-  "start_url": ".",
-  "scope": ".",
-  "display": "fullscreen",
-  "orientation": "landscape",
-  "background_color": "#000000",
-  "theme_color": "#000000",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
-}
+ewogICJuYW1lIjogIkZvZ0NsZWFyIiwKICAic2hvcnRfbmFtZSI6ICJGb2dDbGVhciIsCiAgImRlc2NyaXB0aW9uIjogIlNlZSB0aGUgcm9hZCB0aHJvdWdoIGZvZyB3aXRoIHlvdXIgcGhvbmUgY2FtZXJhLiIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgInNjb3BlIjogIi4vIiwKICAiZGlzcGxheSI6ICJmdWxsc2NyZWVuIiwKICAib3JpZW50YXRpb24iOiAiYW55IiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMTUxZDIyIiwKICAidGhlbWVfY29sb3IiOiAiIzE1MWQyMiIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImljb24uc3ZnIiwKICAgICAgInNpemVzIjogImFueSIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9LAogICAgewogICAgICAic3JjIjogImljb24tMTkyLnBuZyIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICJpY29uLTUxMi5wbmciLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSIKICAgIH0KICBdCn0=
