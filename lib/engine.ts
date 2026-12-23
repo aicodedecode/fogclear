@@ -11,6 +11,8 @@
 // (RGB) and read back asynchronously from a tiny probe texture, which also
 // feeds the Auto mode scene analysis.
 
+import { LANE_H, LANE_W, analyseLanes, type LaneState } from './lanes';
+
 export interface Look {
   haze: number;      // how much fog to remove, 0..1
   contrast: number;  // max local contrast gain, 1..8
@@ -137,6 +139,25 @@ const PROBE_FS = PRE + `
 uniform sampler2D src;
 void main(){ outColor = texture(src, uv); }`;
 
+// lane strip: signed horizontal gradient + edge strength over the road band
+const LANE_FS = PRE + `
+uniform sampler2D src;
+uniform vec2 texel;
+void main(){
+  vec2 base = vec2(uv.x, mix(0.32, 0.98, uv.y));
+  float dx = texel.x * 2.0;
+  float dy = texel.y * 2.0;
+  float l0 = dot(texture(src, base).rgb, LUMA);
+  float lp = dot(texture(src, base + vec2(dx, 0.0)).rgb, LUMA);
+  float lm = dot(texture(src, base - vec2(dx, 0.0)).rgb, LUMA);
+  float up = dot(texture(src, base + vec2(0.0, dy)).rgb, LUMA);
+  float dn = dot(texture(src, base - vec2(0.0, dy)).rgb, LUMA);
+  float gx = (lp - lm) * 0.5;
+  float gy = (up - dn) * 0.5;
+  float e = length(vec2(gx, gy));
+  outColor = vec4(gx * 0.5 + 0.5, min(e, 1.0), l0, 1.0);
+}`;
+
 const SCREEN_FS = PRE + `
 uniform sampler2D settled, raw, coef;
 uniform vec2 texel;
@@ -260,6 +281,13 @@ export class FogClearEngine {
   private frameCount = 0;
   private pbo: WebGLBuffer | null = null;
   private fence: WebGLSync | null = null;
+  private lanePbo: WebGLBuffer | null = null;
+  private laneFence: WebGLSync | null = null;
+  private laneBuf = new Uint8Array(LANE_W * LANE_H * 4);
+  private laneKnown = false;
+  laneAssist = false;
+  lane: LaneState = { quality: 0, offset: 0, angle: 0, level: 0, side: null };
+  onLane: ((state: LaneState) => void) | null = null;
   private probeBuf: Float32Array | Uint8Array;
   air: [number, number, number] = [0.75, 0.76, 0.78];
   private airKnown = false;
@@ -281,7 +309,8 @@ export class FogClearEngine {
     const progs: Record<string, [string, string]> = {
       settle: [QUAD_VS, SETTLE_FS], pack: [QUAD_VS, PACK_FS], erode: [QUAD_VS, ERODE_FS],
       guideIn: [QUAD_VS, GUIDE_IN_FS], box: [QUAD_VS, BOX_FS], guideAB: [QUAD_VS, GUIDE_AB_FS],
-      probe: [QUAD_VS, PROBE_FS], screen: [SCREEN_VS, SCREEN_FS], fuse: [QUAD_VS, FUSE_FS]
+      probe: [QUAD_VS, PROBE_FS], lane: [QUAD_VS, LANE_FS],
+      screen: [SCREEN_VS, SCREEN_FS], fuse: [QUAD_VS, FUSE_FS]
     };
     for (const [k, [vs, fs]] of Object.entries(progs)) this.passes[k] = this.link(vs, fs);
 
@@ -354,11 +383,13 @@ export class FogClearEngine {
       packA: this.surface(qw, qh), packB: this.surface(qw, qh),
       momA: this.surface(qw, qh), momB: this.surface(qw, qh),
       coefA: this.surface(qw, qh), coefB: this.surface(qw, qh),
-      probe: this.surface(PROBE_W, PROBE_H)
+      probe: this.surface(PROBE_W, PROBE_H),
+      lane: this.surface(LANE_W, LANE_H, false)
     };
     this.W = w; this.H = h;
     this.fresh = true;
     if (this.fence) { gl.deleteSync(this.fence); this.fence = null; }
+    if (this.laneFence) { gl.deleteSync(this.laneFence); this.laneFence = null; }
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
   }
 
@@ -479,6 +510,56 @@ export class FogClearEngine {
     if (gl.getError() === gl.NO_ERROR) { this.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
   }
 
+  private readLane(waitForIt: boolean) {
+    const gl = this.gl;
+    const buf = this.laneBuf;
+    this.into(this.s.lane);
+    while (gl.getError() !== gl.NO_ERROR) { /* drain */ }
+    if (waitForIt) {
+      gl.readPixels(0, 0, LANE_W, LANE_H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+      if (gl.getError() === gl.NO_ERROR) this.digestLanes();
+      return;
+    }
+    if (this.laneFence) {
+      if (gl.clientWaitSync(this.laneFence, 0, 0) === gl.TIMEOUT_EXPIRED) return;
+      gl.deleteSync(this.laneFence); this.laneFence = null;
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, this.lanePbo);
+      gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, buf);
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+      this.digestLanes();
+    }
+    if (!this.lanePbo) {
+      this.lanePbo = gl.createBuffer();
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, this.lanePbo);
+      gl.bufferData(gl.PIXEL_PACK_BUFFER, buf.byteLength, gl.STREAM_READ);
+    } else gl.bindBuffer(gl.PIXEL_PACK_BUFFER, this.lanePbo);
+    gl.readPixels(0, 0, LANE_W, LANE_H, gl.RGBA, gl.UNSIGNED_BYTE, 0);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    if (gl.getError() === gl.NO_ERROR) { this.laneFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
+  }
+
+  private digestLanes() {
+    const b = this.laneBuf;
+    const gx = new Float32Array(LANE_W * LANE_H);
+    const ed = new Float32Array(LANE_W * LANE_H);
+    for (let i = 0; i < LANE_W * LANE_H; i++) {
+      gx[i] = (b[i * 4] / 255) * 2 - 1;
+      ed[i] = b[i * 4 + 1] / 255;
+    }
+    const next = analyseLanes(gx, ed);
+    const k = this.laneKnown ? 0.3 : 1;
+    const mixN = (o: number, v: number) => o + (v - o) * k;
+    this.lane = {
+      quality: mixN(this.lane.quality, next.quality),
+      offset: mixN(this.lane.offset, next.offset),
+      angle: mixN(this.lane.angle, next.angle),
+      level: next.level,
+      side: next.side
+    };
+    this.laneKnown = true;
+    if (this.onLane) this.onLane(this.lane);
+  }
+
   // airlight = mean colour of the haziest ~1% of the probe; scene stats for Auto
   private digest() {
     const b = this.probeBuf;
@@ -543,7 +624,12 @@ export class FogClearEngine {
 
   // ---------- public ----------
 
-  restart() { this.fresh = true; this.airKnown = false; }
+  restart() {
+    this.fresh = true;
+    this.airKnown = false;
+    this.laneKnown = false;
+    this.lane = { quality: 0, offset: 0, angle: 0, level: 0, side: null };
+  }
 
   frame(src: TexImageSource, look: Look, opts: FrameOpts): boolean {
     if (this.lost) return false;
@@ -567,6 +653,16 @@ export class FogClearEngine {
     else if (this.frameCount % 3 === 0) this.readProbe(false);
     if (this.fresh) { this.analyse(this.s.histA, look); this.fresh = false; }
     this.frameCount++;
+
+    if (this.laneAssist && this.frameCount % 2 === 0) {
+      const lp = this.use('lane');
+      this.into(this.s.lane);
+      this.bind(lp, 'src', this.s.histA.tex, 0);
+      gl.uniform2f(lp.u.texel, 1 / this.W, 1 / this.H);
+      this.draw();
+      if (!this.laneKnown) this.readLane(true);
+      else this.readLane(false);
+    }
 
     this.present(this.s.histA.tex, this.frameTex, look, opts);
     return true;
@@ -609,6 +705,8 @@ export class FogClearEngine {
     gl.deleteTexture(this.frameTex);
     if (this.fence) gl.deleteSync(this.fence);
     if (this.pbo) gl.deleteBuffer(this.pbo);
+    if (this.laneFence) gl.deleteSync(this.laneFence);
+    if (this.lanePbo) gl.deleteBuffer(this.lanePbo);
     this.s = {};
   }
 }

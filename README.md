@@ -26,6 +26,7 @@ light from far objects never reaches the lens, so slow down and use fog lamps.
 - **Record** saves what you see as a video.
 - **Adjust** gives you every setting on a slider. Changes are remembered.
 - **Open a photo** from the gallery to clean up a picture you already took.
+- **Lane assist** watches the lane markings and warns, gently, when the car drifts toward an edge. Turn it off in the more menu.
 - Tap the picture to hide the controls. Add it to your home screen and it opens
   full screen like an app.
 - Keyboard: Space photo, C compare, R record, 1 to 6 modes.

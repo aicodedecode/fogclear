@@ -165,6 +165,20 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 }
 .notice.is-bad { background: #3a1512; color: #ffd9d4; }
 
+/* lane assist: a gentle pill under the status, amber for soft, red for firm */
+.lane-warn {
+  position: absolute; z-index: 3; left: 50%; transform: translateX(-50%);
+  top: calc(var(--safe-t) + 112px);
+  display: flex; align-items: center; gap: 7px; margin: 0;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(242, 183, 5, .94); color: var(--slate);
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .5);
+}
+.lane-warn svg { width: 17px; height: 17px; stroke-width: 2.4; }
+.lane-warn svg.flip { transform: scaleX(-1); }
+.lane-warn.lv-2 { background: var(--tail); color: #fff; animation: pulse 1s ease-in-out infinite; }
+
 /* tap the picture to get the controls out of the way */
 .app.quiet .top { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 .app.quiet .top > * { pointer-events: none; }
