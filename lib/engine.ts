@@ -1,4 +1,7 @@
-// FogSight engine: WebGL2 real-time fog / low-light enhancement pipeline.
+// FogSight engine by Abhit Tomar (@imtomar09).
+// WebGL2 real-time fog / low-light enhancement: float textures, dark-channel
+// dehaze, motion-adaptive temporal denoise, joint-bilateral transmission
+// refinement, HDR still fusion, async GPU readback and adaptive resolution.
 
 import { Params } from './presets';
 
@@ -7,12 +10,20 @@ export interface RenderOpts {
   split: number;
 }
 
-const MAX_LIVE = 1280;
+const MAX_LIVE_DEFAULT = 1280;
 const MAX_STILL = 2048;
 
 const VS = `#version 300 es
 in vec2 p; out vec2 v;
 void main(){ v = p*0.5+0.5; gl_Position = vec4(p,0.0,1.0); }`;
+
+// Final pass only: flips Y on output. Sources are uploaded without
+// UNPACK_FLIP_Y because browsers ignore that flag for ImageBitmap (photos and
+// HDR stills came out upside down in v1); flipping once here is correct for
+// video, bitmaps and canvases alike.
+const VS_FLIP = `#version 300 es
+in vec2 p; out vec2 v;
+void main(){ v = vec2(p.x*0.5+0.5, 0.5-p.y*0.5); gl_Position = vec4(p,0.0,1.0); }`;
 
 const HEAD = `#version 300 es
 precision highp float;
@@ -104,7 +115,7 @@ void main(){
     I = mix(c, n/8.0, p_dn*0.7);
   }
   float Y = lum(I);
-  vec3 chroma = clamp(I/max(Y, 1e-3), 0.0, 2.0);
+  vec3 chroma0 = clamp(I/max(Y, 1e-3), 0.0, 2.0);
   vec4 m = texture(uStats, v);
   float mean = m.g;
   float dev = texture(uDev, v).r;
@@ -117,6 +128,12 @@ void main(){
     tAcc += tn*w; wSum += w;
   }
   float t = tAcc / max(wSum, 1e-4);
+  // v0.2: colour from the per-channel dehazed pixel, not the hazy one, so the
+  // recovered picture keeps its colour instead of inheriting the fog's grey.
+  // Faded out in near-black areas where the ratio would blow up noise.
+  vec3 Jc = max((I - vec3(uA))/t + vec3(uA), 0.0);
+  vec3 chroma = mix(vec3(1.0), clamp(Jc/max(lum(Jc), 1e-3), 0.0, 2.0), smoothstep(0.03, 0.15, Y));
+  chroma = mix(chroma0, chroma, step(0.001, p_omega));
   float J = (Y - uA)/t + uA;
   float mJ = (mean - uA)/t + uA;
   float dJ = dev / (t * uDevScale);
@@ -124,7 +141,7 @@ void main(){
   float g = mix(1.0, clamp(0.075/(dJ + 0.004), 1.0, p_cgain), lit);
   float mOut = mix(mJ, 0.42, p_flat*lit);
   float Yo = mOut + (J - mJ)*g;
-  vec3 K = Yo * mix(vec3(1.0), chroma, 0.5*(1.0 - p_mono));
+  vec3 K = Yo * mix(vec3(1.0), chroma, mix(1.0, 0.85, step(0.001, p_omega))*(1.0 - p_mono));
   // soft highlight rolloff so headlights and streetlights stop blocking up
   K = K / (1.0 + max(K - 0.85, 0.0) * 1.4);
   K = pow(clamp(K*p_expo, 0.0, 1.0), vec3(p_gam));
@@ -187,6 +204,14 @@ export class FogEngine {
   private airA = -1;
   private frameNo = 0;
   private resetAcc = true;
+  private frameW = 0;
+  private frameH = 0;
+  // async airlight readback: pixel-pack buffer + fence, so the CPU never
+  // blocks waiting for the GPU (v1 used a synchronous readPixels stall)
+  private pbo: WebGLBuffer | null = null;
+  private fence: WebGLSync | null = null;
+  private pboBytes = 0;
+  maxLive = MAX_LIVE_DEFAULT;
 
   constructor(canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', {
@@ -200,7 +225,7 @@ export class FogEngine {
       acc: FS_ACC, down: FS_DOWN, blur: FS_BLUR, dev: FS_DEV,
       t: FS_T, fin: FS_FINAL, fuse: FS_FUSE
     })) {
-      this.P[name] = this.program(fs);
+      this.P[name] = this.program(fs, name === 'fin' ? VS_FLIP : VS);
     }
     const quad = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
@@ -212,7 +237,7 @@ export class FogEngine {
     this.frameTex = this.newTex(0, 0);
   }
 
-  private program(fs: string): Prog {
+  private program(fs: string, vs: string = VS): Prog {
     const gl = this.gl!;
     const sh = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -221,7 +246,7 @@ export class FogEngine {
       return s;
     };
     const pr = gl.createProgram()!;
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
     gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
     gl.bindAttribLocation(pr, 0, 'p');
     gl.linkProgram(pr);
@@ -288,6 +313,7 @@ export class FogEngine {
     this.pix = F ? new Float32Array(S(w) * S(h) * 4) : new Uint8Array(S(w) * S(h) * 4);
     this.resetAcc = true;
     this.airA = -1;
+    if (this.fence) { gl.deleteSync(this.fence); this.fence = null; }
   }
 
   resetTemporal() { this.resetAcc = true; this.airA = -1; }
@@ -329,9 +355,24 @@ export class FogEngine {
     const gl = this.gl!;
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  }
+
+  // Live frames: reallocate the texture only when the camera size changes,
+  // then update in place with texSubImage2D (cheaper on mobile drivers).
+  private uploadFrame(src: TexImageSource) {
+    const gl = this.gl!;
+    const v = src as HTMLVideoElement;
+    const fw = v.videoWidth || (src as ImageBitmap).width;
+    const fh = v.videoHeight || (src as ImageBitmap).height;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.frameTex);
+    if (fw !== this.frameW || fh !== this.frameH) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      this.frameW = fw; this.frameH = fh;
+    } else {
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    }
   }
 
   // Airlight A, following He et al.: take the blocks whose dark channel is in
@@ -339,17 +380,53 @@ export class FogEngine {
   // A bright lamp has a low dark channel only if it is coloured, and a white
   // one is a single block, so it cannot dominate the mean. Clamped and
   // smoothed over time so the picture does not pump.
-  private estimateAirlight() {
+  private estimateAirlight(sync = false) {
     const gl = this.gl!;
     const s = this.B.statsA!;
-    this.target(s);
     const px = this.pix!;
     const isF = px instanceof Float32Array;
+    const type = isF ? gl.FLOAT : gl.UNSIGNED_BYTE;
+    this.target(s);
     while (gl.getError() !== gl.NO_ERROR) { /* clear stale errors */ }
-    gl.readPixels(0, 0, s.w, s.h, gl.RGBA, isF ? gl.FLOAT : gl.UNSIGNED_BYTE, px);
-    if (gl.getError() !== gl.NO_ERROR) return; // keep the smoothed estimate
-    const k = isF ? 1 : 1 / 255;
-    const n = s.w * s.h;
+    if (sync) {
+      gl.readPixels(0, 0, s.w, s.h, gl.RGBA, type, px);
+      if (gl.getError() === gl.NO_ERROR) this.airFromPix();
+      return;
+    }
+    // finish a readback started on an earlier frame, if the GPU is done
+    if (this.fence) {
+      const st = gl.clientWaitSync(this.fence, 0, 0);
+      if (st === gl.TIMEOUT_EXPIRED) return; // still busy: try next time
+      gl.deleteSync(this.fence); this.fence = null;
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, this.pbo);
+      gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px);
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+      this.airFromPix();
+    }
+    // kick off the next one
+    if (!this.pbo || this.pboBytes !== px.byteLength) {
+      if (this.pbo) gl.deleteBuffer(this.pbo);
+      this.pbo = gl.createBuffer();
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, this.pbo);
+      gl.bufferData(gl.PIXEL_PACK_BUFFER, px.byteLength, gl.STREAM_READ);
+      this.pboBytes = px.byteLength;
+    } else {
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, this.pbo);
+    }
+    gl.readPixels(0, 0, s.w, s.h, gl.RGBA, type, 0);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    if (gl.getError() !== gl.NO_ERROR) return;
+    this.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+  }
+
+  // Airlight A, following He et al.: take the blocks whose dark channel is in
+  // the top 1% (the haziest, most opaque regions) and average their luminance.
+  // Clamped and smoothed over time so the picture does not pump.
+  private airFromPix() {
+    const px = this.pix!;
+    const k = px instanceof Float32Array ? 1 : 1 / 255;
+    const n = px.length / 4;
     const hist = new Uint32Array(256);
     for (let i = 0; i < n; i++) hist[Math.min(255, Math.max(0, Math.round(px[i * 4] * k * 255)))]++;
     const want = n * 0.99;
@@ -405,12 +482,12 @@ export class FogEngine {
   renderFrame(src: TexImageSource, p: Params, opts: RenderOpts): boolean {
     const gl = this.gl;
     if (!gl) return false;
-    const [w, h] = this.staticDims(src, MAX_LIVE);
+    const [w, h] = this.staticDims(src, this.maxLive);
     if (!w) return false;
     if (!this.B.accA || w !== this.W || h !== this.H) this.alloc(w, h);
     canvasSize(gl, w, h);
 
-    this.upload(this.frameTex!, src);
+    this.uploadFrame(src);
 
     // 1. temporal accumulation (ping-pong, motion-adaptive)
     const acc = this.P.acc;
@@ -424,9 +501,9 @@ export class FogEngine {
     this.resetAcc = false;
 
     let have = false;
-    if (this.airA < 0 || this.frameNo % 6 === 0) {
+    if (this.airA < 0 || this.frameNo % 4 === 0) {
       this.statsOnly(this.B.accA!);
-      this.estimateAirlight();
+      this.estimateAirlight(this.airA < 0);
       have = true;
     }
     this.statsAndT(this.B.accA!, p, have);
@@ -482,7 +559,7 @@ export class FogEngine {
 
     this.airA = -1;
     this.statsOnly(fused);
-    this.estimateAirlight();
+    this.estimateAirlight(true);
     this.statsAndT(fused, p, true);
 
     const fin = this.P.fin;
@@ -521,6 +598,9 @@ export class FogEngine {
     this.B = {};
     this.stillTex.forEach((t) => t && this.gl!.deleteTexture(t));
     this.stillTex = [];
+    if (this.fence) this.gl!.deleteSync(this.fence);
+    if (this.pbo) this.gl!.deleteBuffer(this.pbo);
+    this.fence = null; this.pbo = null;
     if (this.frameTex) this.gl!.deleteTexture(this.frameTex);
     this.frameTex = null;
     this.gl = null;
