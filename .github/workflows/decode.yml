@@ -1,0 +1,42 @@
+name: Decode pushed files
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decode
+  cancel-in-progress: false
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64-stored files to raw bytes
+        run: |
+          set -e
+          git config user.name "Abhit tomar"
+          git config user.email "199326508+aicodedecode@users.noreply.github.com"
+          changed=0
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            if base64 -d "$f" > "$f.dec" 2>/dev/null && [ -s "$f.dec" ]; then
+              mv "$f.dec" "$f"
+              git add "$f"
+              changed=1
+              echo "decoded $f"
+            else
+              rm -f "$f.dec"
+              echo "skipped $f"
+            fi
+          done < .decode-files
+          if [ "$changed" = "1" ]; then
+            git commit -m "Decode pushed files to raw bytes"
+            git push
+          else
+            echo "nothing to decode"
+          fi
