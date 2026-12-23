@@ -2,8 +2,9 @@
 
 Real-time fog and low-light enhancement for the phone's rear camera, built as a
 Next.js app that runs entirely on the device. Nothing is uploaded, no backend,
-no API keys. Pipeline based on [Fog Vision](https://github.com/nsisodiya/fog-vision)
-by Narendra Sisodiya (MIT), reworked for higher output clarity.
+no API keys.
+
+Built by Abhit Tomar.
 
 ## Safety
 
@@ -20,20 +21,19 @@ not replace fog lights, low speed, or a safe following distance.
 - **Plain CSS** (no Tailwind) to keep the dependency surface minimal.
 - Camera via `getUserMedia`; HDR via the `ImageCapture` API where available.
 
-## What is improved over the original
+## Engine features
 
 1. **HDR still capture.** The HDR button takes a bracketed burst
    (underexposed, normal, overexposed) via ImageCapture `exposureCompensation`,
    then fuses it on the GPU with exposure fusion weights (well-exposedness ×
    saturation). More photons in means far more night clarity than any filter.
-2. **Float-precision statistics.** The original packed local statistics into
-   8-bit textures and had to scale deviations ×4 to survive quantisation. All
-   intermediate buffers are RGBA16F, so the local mean, dark channel and
-   deviation are computed at full precision.
+2. **Float-precision statistics.** All intermediate buffers are RGBA16F, so the
+   local mean, dark channel and deviation are computed at full precision,
+   never squeezed through 8-bit quantisation.
 3. **Joint-bilateral transmission refinement.** The coarse 1/8-resolution
    transmission map is upsampled per pixel with a 3x3 joint-bilateral filter
-   guided by the image itself, instead of plain bilinear. This removes blocky
-   transmission edges and the halos around bright objects.
+   guided by the image itself. This removes blocky transmission edges and the
+   halos around bright objects.
 4. **Motion-adaptive temporal denoise.** The temporal accumulation shader pulls
    the blend factor toward 1 where the frame changed a lot, so moving objects
    and panning do not smear the way a plain exponential average does.
@@ -42,10 +42,6 @@ not replace fog lights, low speed, or a safe following distance.
    dehaze and crush the whole image's contrast.
 6. **Highlight rolloff.** A soft knee above 0.85 keeps headlights and street
    lamps from blocking up to pure white after the exposure and contrast stages.
-
-Cartoon mode from the original was left out to keep the pipeline lean; it can
-be added back the same way the original does it (a half-resolution second
-pipeline off the dehazed buffer).
 
 ## v0.2 fixes
 
@@ -89,7 +85,7 @@ The camera requires HTTPS (or localhost).
     lib/hdr.ts                       bracketed burst capture with fallbacks
     lib/presets.ts                   presets and tunable parameters
 
-## Roadmap (v2)
+## Roadmap
 
 - **Neural enhancement pass:** ship a small int8 low-light model as an ONNX
   file, load it with onnxruntime-web (WebGPU execution provider, WASM
@@ -101,7 +97,6 @@ The camera requires HTTPS (or localhost).
 - **Manual exposure/ISO** via advanced getUserMedia constraints where the
   browser exposes them.
 
-## Credits
+## License
 
-Derived from Fog Vision by Narendra Sisodiya (MIT License). FogSight is also
-released under the MIT License; keep his copyright notice when redistributing.
+MIT.

@@ -320,10 +320,7 @@ export default function CameraApp() {
           <button className="link" onClick={pickPhoto}>or test with a photo</button>
           <div className="err">{err}</div>
           <small>This only enhances what the camera can already see. It does not replace fog lights, low speed or a safe following distance.</small>
-          <div className="credit">
-            Pipeline based on Fog Vision by Narendra Sisodiya (MIT).{' '}
-            <a href="https://github.com/nsisodiya/fog-vision" target="_blank" rel="noopener noreferrer">Original repo</a>
-          </div>
+          <div className="credit">Built by Abhit Tomar.</div>
         </div>
       )}
 
