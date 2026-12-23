@@ -1,6 +1,6 @@
 {
   "name": "fogsight",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -17,5 +17,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.7.0"
-  }
+  },
+  "author": "Abhit Tomar (https://instagram.com/imtomar09)",
+  "description": "Real-time fog and low-light camera enhancement in the browser"
 }
