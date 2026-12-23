@@ -11,15 +11,15 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Decode base64-stored binaries
+      - name: Decode base64-stored files
         run: |
-          set -e
-          for f in icon-180.png icon-192.png icon-512.png sample-clear.jpg sample-fog.jpg; do
-            base64 -d "public/$f" > "public/$f.out" && mv "public/$f.out" "public/$f"
+          if [ ! -f .decode-assets ]; then echo "no marker, skipping"; exit 0; fi
+          FILES="deploy.yml .gitignore README.md app/globals.css app/layout.tsx app/page.tsx components/FogClear.tsx components/Welcome.tsx lib/capture.ts lib/engine.ts lib/looks.ts next-env.d.ts next.config.mjs package-lock.json package.json tsconfig.json public/icon.svg public/manifest.webmanifest public/icon-512.png public/sample-clear.jpg"
+          for f in $FILES; do
+            if base64 -d "$f" > "$f.out" 2>/dev/null; then mv "$f.out" "$f"; echo "decoded $f"; else rm -f "$f.out"; echo "skipped $f (not base64)"; fi
           done
           rm -f .decode-assets
           git config user.name "aicodedecode"
           git config user.email "appleidpatelnagar@gmail.com"
           git add -A
-          git commit -m "Decode bundled binary assets"
-          git push
+          git diff --cached --quiet && echo "nothing to commit" || (git commit -m "Decode repo files stored as base64" && git push)
