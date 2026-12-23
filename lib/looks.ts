@@ -1,1 +1,55 @@
-aW1wb3J0IHR5cGUgeyBMb29rLCBTY2VuZSB9IGZyb20gJy4vZW5naW5lJzsKCmV4cG9ydCB0eXBlIE1vZGUgPSAnYXV0bycgfCAnbGlnaHQnIHwgJ3RoaWNrJyB8ICdsYW5lcycgfCAnbmlnaHQnIHwgJ29mZic7CgpleHBvcnQgY29uc3QgTU9ERVM6IHsgaWQ6IE1vZGU7IGxhYmVsOiBzdHJpbmc7IGhpbnQ6IHN0cmluZyB9W10gPSBbCiAgeyBpZDogJ2F1dG8nLCBsYWJlbDogJ0F1dG8nLCBoaW50OiAnUmVhZHMgdGhlIGZvZyBhbmQgbGlnaHQsIGFkanVzdHMgaXRzZWxmJyB9LAogIHsgaWQ6ICdsaWdodCcsIGxhYmVsOiAnTGlnaHQgZm9nJywgaGludDogJ1RoaW4gZm9nLCBoYXplIG9yIHNtb2cnIH0sCiAgeyBpZDogJ3RoaWNrJywgbGFiZWw6ICdEZW5zZSBmb2cnLCBoaW50OiAnSGVhdnkgZm9nJyB9LAogIHsgaWQ6ICdsYW5lcycsIGxhYmVsOiAnTGFuZXMnLCBoaW50OiAnQmxhY2sgYW5kIHdoaXRlLCBsYW5lIGxpbmVzIGxpdCB1cCcgfSwKICB7IGlkOiAnbmlnaHQnLCBsYWJlbDogJ05pZ2h0JywgaGludDogJ0Rhcmsgcm9hZHMsIGxvdyBsaWdodCcgfSwKICB7IGlkOiAnb2ZmJywgbGFiZWw6ICdPZmYnLCBoaW50OiAnUGxhaW4gY2FtZXJhJyB9Cl07CgpleHBvcnQgY29uc3QgTE9PS1M6IFJlY29yZDxFeGNsdWRlPE1vZGUsICdhdXRvJz4sIExvb2s+ID0gewogIGxpZ2h0OiB7IGhhemU6IDAuNjIsIGNvbnRyYXN0OiAyLjQsIGxldmVsOiAwLjI1LCBleHBvc3VyZTogMS4wOCwgZ2FtbWE6IDAuOTUsIHNldHRsZTogMC40NSwgc21vb3RoOiAwLjMsIGVkZ2VzOiAwLCBtb25vOiAwIH0sCiAgdGhpY2s6IHsgaGF6ZTogMC45LCBjb250cmFzdDogNC41LCBsZXZlbDogMC41LCBleHBvc3VyZTogMS4yLCBnYW1tYTogMC44Niwgc2V0dGxlOiAwLjYsIHNtb290aDogMC41NSwgZWRnZXM6IDAsIG1vbm86IDAgfSwKICBsYW5lczogeyBoYXplOiAwLjksIGNvbnRyYXN0OiA1LjUsIGxldmVsOiAwLjU1LCBleHBvc3VyZTogMS4xNSwgZ2FtbWE6IDAuODUsIHNldHRsZTogMC42LCBzbW9vdGg6IDAuNjUsIGVkZ2VzOiAwLjg1LCBtb25vOiAxIH0sCiAgbmlnaHQ6IHsgaGF6ZTogMC4zLCBjb250cmFzdDogMi44LCBsZXZlbDogMC4zLCBleHBvc3VyZTogMS40LCBnYW1tYTogMC44NSwgc2V0dGxlOiAwLjgsIHNtb290aDogMC43NSwgZWRnZXM6IDAsIG1vbm86IDAgfSwKICBvZmY6IHsgaGF6ZTogMCwgY29udHJhc3Q6IDEsIGxldmVsOiAwLCBleHBvc3VyZTogMSwgZ2FtbWE6IDEsIHNldHRsZTogMCwgc21vb3RoOiAwLCBlZGdlczogMCwgbW9ubzogMCB9Cn07CgpleHBvcnQgY29uc3QgU0xJREVSUzogeyBrZXk6IGtleW9mIExvb2s7IGxhYmVsOiBzdHJpbmc7IG1pbjogbnVtYmVyOyBtYXg6IG51bWJlcjsgc3RlcDogbnVtYmVyIH1bXSA9IFsKICB7IGtleTogJ2hhemUnLCBsYWJlbDogJ0ZvZyByZW1vdmFsJywgbWluOiAwLCBtYXg6IDEsIHN0ZXA6IDAuMDEgfSwKICB7IGtleTogJ2NvbnRyYXN0JywgbGFiZWw6ICdEZXRhaWwgYm9vc3QnLCBtaW46IDEsIG1heDogOCwgc3RlcDogMC4xIH0sCiAgeyBrZXk6ICdsZXZlbCcsIGxhYmVsOiAnRXZlbiBvdXQgYnJpZ2h0bmVzcycsIG1pbjogMCwgbWF4OiAxLCBzdGVwOiAwLjAxIH0sCiAgeyBrZXk6ICdleHBvc3VyZScsIGxhYmVsOiAnQnJpZ2h0bmVzcycsIG1pbjogMC41LCBtYXg6IDMsIHN0ZXA6IDAuMDEgfSwKICB7IGtleTogJ2dhbW1hJywgbGFiZWw6ICdTaGFkb3dzJywgbWluOiAwLjQsIG1heDogMS42LCBzdGVwOiAwLjAxIH0sCiAgeyBrZXk6ICdzZXR0bGUnLCBsYWJlbDogJ05vaXNlIHNtb290aGluZyBvdmVyIHRpbWUnLCBtaW46IDAsIG1heDogMC45NSwgc3RlcDogMC4wMSB9LAogIHsga2V5OiAnc21vb3RoJywgbGFiZWw6ICdOb2lzZSBzbW9vdGhpbmcnLCBtaW46IDAsIG1heDogMSwgc3RlcDogMC4wMSB9LAogIHsga2V5OiAnZWRnZXMnLCBsYWJlbDogJ0xhbmUgaGlnaGxpZ2h0JywgbWluOiAwLCBtYXg6IDEsIHN0ZXA6IDAuMDEgfSwKICB7IGtleTogJ21vbm8nLCBsYWJlbDogJ0JsYWNrIGFuZCB3aGl0ZScsIG1pbjogMCwgbWF4OiAxLCBzdGVwOiAwLjAxIH0KXTsKCmNvbnN0IG1peExvb2sgPSAoYTogTG9vaywgYjogTG9vaywgdDogbnVtYmVyKTogTG9vayA9PiB7CiAgY29uc3Qgb3V0ID0geyAuLi5hIH07CiAgKE9iamVjdC5rZXlzKGEpIGFzIChrZXlvZiBMb29rKVtdKS5mb3JFYWNoKChrKSA9PiB7IG91dFtrXSA9IGFba10gKyAoYltrXSAtIGFba10pICogdDsgfSk7CiAgcmV0dXJuIG91dDsKfTsKCmNvbnN0IGNsYW1wMDEgPSAoeDogbnVtYmVyKSA9PiBNYXRoLm1pbigxLCBNYXRoLm1heCgwLCB4KSk7CgovLyBXaGF0IEF1dG8gd291bGQgcGljayBmb3IgdGhpcyBzY2VuZSwgYXMgYSBibGVuZCBvZiB0aGUgbmFtZWQgbG9va3MuCmV4cG9ydCBmdW5jdGlvbiBhdXRvVGFyZ2V0KHNjZW5lOiBTY2VuZSk6IHsgbG9vazogTG9vazsgbGFiZWw6IHN0cmluZyB9IHsKICBjb25zdCBkYXJrID0gY2xhbXAwMSgoMC4yMiAtIHNjZW5lLmJyaWdodG5lc3MpIC8gMC4xMik7ICAgICAgICAvLyAwIGRheWxpZ2h0IC4uIDEgbmlnaHQKICBjb25zdCBmb2cgPSBjbGFtcDAxKHNjZW5lLmRlbnNpdHkpOwogIGNvbnN0IGRheSA9IG1peExvb2soTE9PS1MubGlnaHQsIExPT0tTLnRoaWNrLCBmb2cpOwogIGNvbnN0IGxvb2sgPSBtaXhMb29rKGRheSwgeyAuLi5MT09LUy5uaWdodCwgaGF6ZTogMC4yICsgZm9nICogMC4zNSB9LCBkYXJrKTsKICBjb25zdCBsYWJlbCA9IGRhcmsgPiAwLjUgPyAoZm9nID4gMC40NSA/ICdOaWdodCBmb2cnIDogJ05pZ2h0JykgOiBmb2cgPiAwLjU1ID8gJ0RlbnNlIGZvZycgOiBmb2cgPiAwLjIgPyAnTGlnaHQgZm9nJyA6ICdDbGVhcic7CiAgcmV0dXJuIHsgbG9vaywgbGFiZWwgfTsKfQoKLy8gRWFzZSB0aGUgbGl2ZSBsb29rIHRvd2FyZCBhIHRhcmdldCBzbyBBdXRvIG5ldmVyIGp1bXBzLgpleHBvcnQgZnVuY3Rpb24gZm9sbG93KGN1cnJlbnQ6IExvb2ssIHRhcmdldDogTG9vaywgcmF0ZSA9IDAuMDgpOiBMb29rIHsKICByZXR1cm4gbWl4TG9vayhjdXJyZW50LCB0YXJnZXQsIHJhdGUpOwp9Cg==
+import type { Look, Scene } from './engine';
+
+export type Mode = 'auto' | 'light' | 'thick' | 'lanes' | 'night' | 'off';
+
+export const MODES: { id: Mode; label: string; hint: string }[] = [
+  { id: 'auto', label: 'Auto', hint: 'Reads the fog and light, adjusts itself' },
+  { id: 'light', label: 'Light fog', hint: 'Thin fog, haze or smog' },
+  { id: 'thick', label: 'Dense fog', hint: 'Heavy fog' },
+  { id: 'lanes', label: 'Lanes', hint: 'Black and white, lane lines lit up' },
+  { id: 'night', label: 'Night', hint: 'Dark roads, low light' },
+  { id: 'off', label: 'Off', hint: 'Plain camera' }
+];
+
+export const LOOKS: Record<Exclude<Mode, 'auto'>, Look> = {
+  light: { haze: 0.62, contrast: 2.4, level: 0.25, exposure: 1.08, gamma: 0.95, settle: 0.45, smooth: 0.3, edges: 0, mono: 0 },
+  thick: { haze: 0.9, contrast: 4.5, level: 0.5, exposure: 1.2, gamma: 0.86, settle: 0.6, smooth: 0.55, edges: 0, mono: 0 },
+  lanes: { haze: 0.9, contrast: 5.5, level: 0.55, exposure: 1.15, gamma: 0.85, settle: 0.6, smooth: 0.65, edges: 0.85, mono: 1 },
+  night: { haze: 0.3, contrast: 2.8, level: 0.3, exposure: 1.4, gamma: 0.85, settle: 0.8, smooth: 0.75, edges: 0, mono: 0 },
+  off: { haze: 0, contrast: 1, level: 0, exposure: 1, gamma: 1, settle: 0, smooth: 0, edges: 0, mono: 0 }
+};
+
+export const SLIDERS: { key: keyof Look; label: string; min: number; max: number; step: number }[] = [
+  { key: 'haze', label: 'Fog removal', min: 0, max: 1, step: 0.01 },
+  { key: 'contrast', label: 'Detail boost', min: 1, max: 8, step: 0.1 },
+  { key: 'level', label: 'Even out brightness', min: 0, max: 1, step: 0.01 },
+  { key: 'exposure', label: 'Brightness', min: 0.5, max: 3, step: 0.01 },
+  { key: 'gamma', label: 'Shadows', min: 0.4, max: 1.6, step: 0.01 },
+  { key: 'settle', label: 'Noise smoothing over time', min: 0, max: 0.95, step: 0.01 },
+  { key: 'smooth', label: 'Noise smoothing', min: 0, max: 1, step: 0.01 },
+  { key: 'edges', label: 'Lane highlight', min: 0, max: 1, step: 0.01 },
+  { key: 'mono', label: 'Black and white', min: 0, max: 1, step: 0.01 }
+];
+
+const mixLook = (a: Look, b: Look, t: number): Look => {
+  const out = { ...a };
+  (Object.keys(a) as (keyof Look)[]).forEach((k) => { out[k] = a[k] + (b[k] - a[k]) * t; });
+  return out;
+};
+
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
+// What Auto would pick for this scene, as a blend of the named looks.
+export function autoTarget(scene: Scene): { look: Look; label: string } {
+  const dark = clamp01((0.22 - scene.brightness) / 0.12);        // 0 daylight .. 1 night
+  const fog = clamp01(scene.density);
+  const day = mixLook(LOOKS.light, LOOKS.thick, fog);
+  const look = mixLook(day, { ...LOOKS.night, haze: 0.2 + fog * 0.35 }, dark);
+  const label = dark > 0.5 ? (fog > 0.45 ? 'Night fog' : 'Night') : fog > 0.55 ? 'Dense fog' : fog > 0.2 ? 'Light fog' : 'Clear';
+  return { look, label };
+}
+
+// Ease the live look toward a target so Auto never jumps.
+export function follow(current: Look, target: Look, rate = 0.08): Look {
+  return mixLook(current, target, rate);
+}
