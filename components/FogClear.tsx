@@ -5,7 +5,6 @@ import { FogClearEngine, type Look } from '@/lib/engine';
 import { capture } from '@/lib/capture';
 import { autoTarget, follow, LOOKS, MODES, SLIDERS, type Mode } from '@/lib/looks';
 import Welcome from './Welcome';
-import type { LaneState } from '@/lib/lanes';
 
 const SAVE_KEY = 'fogclear:v1';
 const ZOOMS = [1, 2, 4];
@@ -16,7 +15,7 @@ type FrameVideo = HTMLVideoElement & {
   cancelVideoFrameCallback?: (h: number) => void;
 };
 
-interface Saved { mode: Mode; custom: Look | null; laneAssist?: boolean }
+interface Saved { mode: Mode; custom: Look | null }
 
 const buzz = (ms = 8) => { try { navigator.vibrate?.(ms); } catch { /* not supported */ } };
 
@@ -60,10 +59,6 @@ export default function FogClear() {
   const [notice, setNotice] = useState<{ text: string; bad?: boolean } | null>(null);
   const [slow, setSlow] = useState(false);
   const [thumb, setThumb] = useState<string | null>(null);
-  const [laneWarn, setLaneWarn] = useState<{ level: 1 | 2; side: 'left' | 'right' } | null>(null);
-  const [laneAssist, setLaneAssist] = useState(true);
-  const laneAssistRef = useRef(true);
-  const laneClear = useRef(0);
 
   const say = useCallback((text: string, bad = false) => {
     setNotice({ text, bad });
@@ -76,12 +71,11 @@ export default function FogClear() {
       const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') as Saved | null;
       if (saved?.mode) { modeRef.current = saved.mode; setMode(saved.mode); }
       if (saved?.custom) customRef.current = saved.custom;
-      if (typeof saved?.laneAssist === 'boolean') { laneAssistRef.current = saved.laneAssist; setLaneAssist(saved.laneAssist); }
     } catch { /* first run */ }
   }, []);
 
   const persist = useCallback(() => {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ mode: modeRef.current, custom: customRef.current, laneAssist: laneAssistRef.current })); } catch { /* private mode */ }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ mode: modeRef.current, custom: customRef.current })); } catch { /* private mode */ }
   }, []);
 
   // ---------- render loop ----------
@@ -95,15 +89,6 @@ export default function FogClear() {
       return;
     }
     engineRef.current = engine;
-
-    engine.laneAssist = laneAssistRef.current && source === 'camera';
-    engine.onLane = (st: LaneState) => {
-      if (st.level >= 1 && st.side !== null) {
-        const warn: { level: 1 | 2; side: 'left' | 'right' } = { level: st.level === 2 ? 2 : 1, side: st.side };
-        laneClear.current = 0;
-        setLaneWarn((w) => (w && w.level === warn.level && w.side === warn.side ? w : warn));
-      } else if (++laneClear.current > 6) setLaneWarn(null);
-    };
 
     let alive = true;
     let raf = 0;
@@ -294,17 +279,6 @@ export default function FogClear() {
     setZoom(next);
   }, []);
 
-  const toggleLaneAssist = useCallback(() => {
-    buzz();
-    const next = !laneAssistRef.current;
-    laneAssistRef.current = next;
-    setLaneAssist(next);
-    if (!next) { laneClear.current = 0; setLaneWarn(null); }
-    const engine = engineRef.current;
-    if (engine) engine.laneAssist = next && source === 'camera';
-    persist();
-  }, [persist, source]);
-
   // save what the canvas shows; also returns a small preview for the corner
   const saveFrame = useCallback((name: string) => new Promise<void>((resolve) => {
     const c = canvasRef.current;
@@ -469,22 +443,12 @@ export default function FogClear() {
 
           {slow && !chromeHidden && <p className="hint">Running in power-saving quality to stay smooth.</p>}
 
-          {laneWarn && (
-            <div className={'lane-warn lv-' + laneWarn.level} role="alert">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className={laneWarn.side === 'right' ? 'flip' : ''}>
-                <path d="M14 5l-7 7 7 7" />
-              </svg>
-              <span>{laneWarn.side === 'left' ? 'Drifting left' : 'Drifting right'}</span>
-            </div>
-          )}
-
           {panel === 'more' && (
             <div className="sheet small" role="menu">
               {source === 'camera'
                 ? <button role="menuitem" onClick={openPhoto}>Open a photo</button>
                 : <button role="menuitem" onClick={() => { setPanel('none'); openCamera(); }}>Back to camera</button>}
-              <button role="menuitem" onClick={toggleLaneAssist}>Lane assist: {laneAssist ? 'on' : 'off'}</button>
-<button role="menuitem" onClick={toggleFullscreen}>Full screen</button>
+              <button role="menuitem" onClick={toggleFullscreen}>Full screen</button>
               <button role="menuitem" onClick={() => { setPanel('none'); setChromeHidden(true); }}>Hide controls (tap picture to show)</button>
             </div>
           )}
