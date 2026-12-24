@@ -1,0 +1,31 @@
+name: Decode pushed files
+
+on:
+  push:
+    branches: [main]
+    paths: ['.decode-files/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decode
+  cancel-in-progress: false
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode markers to raw bytes and remove them
+        run: |
+          set -e
+          for f in $(find .decode-files -type f); do
+            tgt="${f#.decode-files/}"
+            mkdir -p "$(dirname "$tgt")"
+            base64 -d "$f" > "$tgt"
+          done
+          rm -rf .decode-files
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Decode pushed files to raw bytes
